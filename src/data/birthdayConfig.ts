@@ -534,7 +534,7 @@ export const birthdayConfig: BirthdayConfig = {
   // 第四幕：手寫生日信件（保留你的真誠口吻與可愛稱呼並優化流暢度）
   letter: {
     heading: "一封漂洋過海的耶誕航空信 🎄",
-    salutation: "To 最親愛的以淇：",
+    salutation: "To 小朋友以淇：",
     paragraphs: [
       "今天是哪個大寶寶的 24 歲生日呀～生日快樂！！剛好是妳最喜歡的耶誕夜呢 🎄✨",
       "好可惜今年沒辦法當面買蛋糕給妳這個小貪吃鬼吃，所以我特別請 Arica 他們先代替我幫妳好好慶祝、把我的份一起吃掉囉！",
