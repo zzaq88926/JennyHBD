@@ -491,7 +491,7 @@ export const birthdayConfig: BirthdayConfig = {
       relationTag: "台灣超級摯友 💖",
       photoUrl: b21_1,
       message:
-        "Jenny 生日大快樂🎂！哎呦喂第一次在英國過生日是不是超級冷，希望你在英國過得快樂！然後煮飯不會煮請打給我，有事也 call 我🤓我不知道你男友要用什麼，但反正我也好期待，希望你在英國打籃球也驚艷全場💪祝 24 歲愉快🫶🫶🫶🇬🇧",
+        "Jenny 生日大快樂🎂！哎呦喂第一次在英國過生日是不是超級冷，希望你在英國過得快樂！然後煮飯不會煮請打給我，有事也 call 我🤓我不知道你男友要用什麼，但反正我也好期待，希望你在英國打籃球也驚艷全場💪祝 24 歲愉快🫶🫶🫶 JB",
       tagColor: "lime",
     },
     {
@@ -505,7 +505,7 @@ export const birthdayConfig: BirthdayConfig = {
     {
       id: "b23",
       senderName: "愛妳的 Rachael ＆ Ally",
-      relationTag: "UWE 英國摯友影片 🇬🇧",
+      relationTag: "UWE 英國摯友影片 JB",
       videoUrl: v23_1,
       message: "點擊卡片，直接看 Rachael 和 Ally 為妳錄製的生日祝福影片！🎥💕",
       tagColor: "sky",
@@ -515,7 +515,7 @@ export const birthdayConfig: BirthdayConfig = {
   // 英國讀書日常 30-1~30-6（吹熄蠟燭瞬間從蛋糕中向四周散開特效）
   ukDailyPhotos: [
     { id: "uk1", imageUrl: uk30_1, label: "英國自拍 ✨" },
-    { id: "uk2", imageUrl: uk30_2, label: "好朋友出遊 🇬🇧" },
+    { id: "uk2", imageUrl: uk30_2, label: "好朋友出遊 JB" },
     { id: "uk3", imageUrl: uk30_3, label: "艾利瑞秋合照 💕" },
     { id: "uk4", imageUrl: uk30_4, label: "校園日常 😎" },
     { id: "uk5", imageUrl: uk30_5, label: "可愛拍貼機 📸" },
