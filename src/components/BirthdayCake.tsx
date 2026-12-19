@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
-import { Wind, Mic, MicOff, Sparkles, RotateCcw, Heart, X } from "lucide-react";
+import { Wind, Mic, MicOff, Sparkles, RotateCcw, Heart, X, Play } from "lucide-react";
 import { birthdayConfig, type FriendBlessing } from "../data/birthdayConfig";
 import { PatrickSticker } from "./PatrickSticker";
 
@@ -12,11 +12,22 @@ const TAG_STYLES: Record<FriendBlessing["tagColor"], string> = {
   lime: "bg-[#ECFCCB] text-[#4D7C0F] border-[#B5E48C]",
 };
 
+// 6 張英國讀書日常照片從蛋糕中心向四周散開的放射座標
+const BURST_OFFSETS = [
+  { x: -245, y: -115, rotate: -12 },
+  { x: 245, y: -115, rotate: 12 },
+  { x: -310, y: 25, rotate: -7 },
+  { x: 310, y: 25, rotate: 7 },
+  { x: -235, y: 150, rotate: 9 },
+  { x: 235, y: 150, rotate: -9 },
+];
+
 export const BirthdayCake: React.FC = () => {
   const [candlesLit, setCandlesLit] = useState(true);
   const [micActive, setMicActive] = useState(false);
   const [micStatus, setMicStatus] = useState<string>("");
   const [revealedCount, setRevealedCount] = useState(0);
+  const [showBurst, setShowBurst] = useState(false);
   const [selectedBlessing, setSelectedBlessing] = useState<FriendBlessing | null>(null);
 
   const audioContextRef = useRef<AudioContext | null>(null);
@@ -54,7 +65,7 @@ export const BirthdayCake: React.FC = () => {
       () => {
         setRevealedCount((c) => Math.min(c + 1, total));
       },
-      revealedCount === 0 ? 550 : 520
+      revealedCount === 0 ? 700 : 520
     );
 
     return () => clearTimeout(timer);
@@ -90,6 +101,7 @@ export const BirthdayCake: React.FC = () => {
   const blowOutCandles = () => {
     if (!candlesLit) return;
     setCandlesLit(false);
+    setShowBurst(true);
     stopMic();
     setMicStatus("");
     triggerCelebrationFireworks();
@@ -97,6 +109,7 @@ export const BirthdayCake: React.FC = () => {
 
   const relightCandles = () => {
     setCandlesLit(true);
+    setShowBurst(false);
     setRevealedCount(0);
     setMicStatus("");
   };
@@ -176,8 +189,54 @@ export const BirthdayCake: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Illustrated Layered Pastel Birthday Cake */}
-        <div className="relative mx-auto mt-10 flex max-w-lg flex-col items-center">
+        {/* Illustrated Layered Pastel Birthday Cake + 四周散開的英國日常照片特效 */}
+        <div className="relative mx-auto mt-14 mb-10 flex max-w-lg flex-col items-center">
+          {/* 從蛋糕中心向四周散開、顯示一下再消失的英國讀書日常特效 */}
+          <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-visible">
+            <AnimatePresence>
+              {showBurst &&
+                birthdayConfig.ukDailyPhotos.map((ukPhoto, idx) => {
+                  const target = BURST_OFFSETS[idx % BURST_OFFSETS.length];
+                  return (
+                    <motion.div
+                      key={ukPhoto.id}
+                      initial={{ opacity: 0, scale: 0.15, x: 0, y: 0, rotate: 0 }}
+                      animate={{
+                        opacity: 1,
+                        scale: 1,
+                        x: target.x,
+                        y: target.y,
+                        rotate: target.rotate,
+                      }}
+                      exit={{
+                        opacity: 0,
+                        scale: 1.15,
+                        y: target.y - 26,
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 170,
+                        damping: 16,
+                        delay: idx * 0.06,
+                      }}
+                      className="absolute w-28 sm:w-36 md:w-44 rounded-lg bg-white p-1.5 sm:p-2 shadow-[0_14px_32px_rgba(255,141,161,0.38)] ring-2 ring-[#FF8DA1]/30"
+                    >
+                      <div className="aspect-square w-full overflow-hidden rounded-md bg-[#FFEBF0]">
+                        <img
+                          src={ukPhoto.imageUrl}
+                          alt={ukPhoto.label}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <p className="mt-1 truncate font-hand text-xs sm:text-sm text-[#4A3B47]">
+                        {ukPhoto.label}
+                      </p>
+                    </motion.div>
+                  );
+                })}
+            </AnimatePresence>
+          </div>
+
           <svg
             viewBox="0 0 320 260"
             className="w-full max-w-[340px] lg:max-w-[420px] drop-shadow-[0_14px_24px_rgba(255,141,161,0.22)]"
@@ -359,7 +418,7 @@ export const BirthdayCake: React.FC = () => {
                 </p>
               </div>
 
-              {/* 陸續可愛跳出的英國朋友 ＆ 家人照片祝福牆 */}
+              {/* 陸續可愛跳出的親友照片＆影片祝福牆 */}
               <div className="pt-2">
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
@@ -375,7 +434,7 @@ export const BirthdayCake: React.FC = () => {
                   </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-left">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
                   <AnimatePresence>
                     {visibleBlessings.map((item, idx) => (
                       <motion.button
@@ -403,13 +462,31 @@ export const BirthdayCake: React.FC = () => {
                         }}
                         className="group flex flex-col overflow-hidden rounded-3xl border-2 border-[#FF8DA1]/30 bg-[#FFFDF9] p-3.5 shadow-[0_12px_28px_rgba(255,141,161,0.18)] transition-shadow hover:shadow-[0_18px_36px_rgba(255,141,161,0.3)] cursor-pointer focus:outline-none"
                       >
-                        {/* 親友照片 */}
+                        {/* 親友照片或影片預覽 */}
                         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#FFEBF0]">
-                          <img
-                            src={item.photoUrl}
-                            alt={item.senderName}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
+                          {item.videoUrl ? (
+                            <>
+                              <video
+                                src={item.videoUrl}
+                                muted
+                                playsInline
+                                preload="metadata"
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <div className="absolute inset-0 flex items-center justify-center bg-[#4A3B47]/20 transition-colors group-hover:bg-[#4A3B47]/30">
+                                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFFDF9]/95 text-[#FF8DA1] shadow-lg transition-transform group-hover:scale-110">
+                                  <Play className="h-6 w-6 fill-[#FF8DA1] ml-0.5" />
+                                </span>
+                              </div>
+                            </>
+                          ) : (
+                            <img
+                              src={item.photoUrl}
+                              alt={item.senderName}
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                          )}
+
                           <span
                             className={`absolute top-2.5 left-2.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold shadow-xs backdrop-blur-xs ${
                               TAG_STYLES[item.tagColor]
@@ -443,14 +520,14 @@ export const BirthdayCake: React.FC = () => {
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#FF8DA1]/40 bg-[#FFFDF9] px-4 py-2 text-xs font-semibold text-[#FF8DA1] transition hover:bg-[#FFEBF0] cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span>重新點亮蠟燭</span>
+                <span>重新點亮蠟燭（再看一次特效 ✨）</span>
               </button>
             </motion.div>
           )}
         </div>
       </div>
 
-      {/* 點擊親友祝福卡片放大的燈箱 */}
+      {/* 點擊親友祝福卡片放大的燈箱（影片會直接自動播放！） */}
       <AnimatePresence>
         {selectedBlessing && (
           <motion.div
@@ -478,11 +555,21 @@ export const BirthdayCake: React.FC = () => {
               </button>
 
               <div className="overflow-hidden rounded-2xl bg-[#FFEBF0]">
-                <img
-                  src={selectedBlessing.photoUrl}
-                  alt={selectedBlessing.senderName}
-                  className="max-h-[340px] w-full object-cover"
-                />
+                {selectedBlessing.videoUrl ? (
+                  <video
+                    src={selectedBlessing.videoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="max-h-[420px] w-full bg-black object-contain"
+                  />
+                ) : (
+                  <img
+                    src={selectedBlessing.photoUrl}
+                    alt={selectedBlessing.senderName}
+                    className="max-h-[380px] w-full object-cover"
+                  />
+                )}
               </div>
 
               <div className="mt-4 text-left">

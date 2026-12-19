@@ -247,7 +247,7 @@ export const BoardingPassGate: React.FC<BoardingPassGateProps> = ({ onUnlock }) 
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   disabled={isApproved}
-                  placeholder="輸入妳的名字或小暱稱..."
+                  placeholder="請輸入通關密碼..."
                   className="flex-1 rounded-2xl border-2 border-[#FF8DA1]/35 bg-[#FFFDF9] px-4 py-3 text-center sm:text-left font-display text-base text-[#4A3B47] placeholder-[#4A3B47]/40 outline-none transition-all focus:border-[#FF8DA1] focus:ring-4 focus:ring-[#FF8DA1]/15"
                 />
                 <button

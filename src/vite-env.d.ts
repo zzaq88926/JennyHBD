@@ -27,7 +27,28 @@ declare module "*.jpg" {
   export default content;
 }
 
+declare module "*.JPG" {
+  const content: string;
+  export default content;
+}
+
 declare module "*.jpeg" {
+  const content: string;
+  export default content;
+}
+
+declare module "*.JPEG" {
+  const content: string;
+  export default content;
+}
+
+// Video declarations
+declare module "*.mp4" {
+  const content: string;
+  export default content;
+}
+
+declare module "*.mov" {
   const content: string;
   export default content;
 }
