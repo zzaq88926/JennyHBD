@@ -6,5 +6,13 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: './',
   assetsInclude: ['**/*.mov', '**/*.JPG', '**/*.JPEG'],
+  build: {
+    rollupOptions: {
+      output: {
+        // 輸出純 ASCII 檔名，避免雲端靜態伺服器因中文/空白/括號檔名導致 404
+        assetFileNames: 'assets/media-[hash][extname]',
+      },
+    },
+  },
   plugins: [react(), tailwindcss()],
 })
