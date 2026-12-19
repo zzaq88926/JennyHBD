@@ -543,7 +543,11 @@ export const BirthdayCake: React.FC = () => {
               exit={{ opacity: 0, scale: 0.9, y: 12 }}
               transition={{ type: "spring", stiffness: 280, damping: 22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl lg:max-w-2xl overflow-hidden rounded-3xl border-2 border-[#FF8DA1]/40 bg-[#FFFDF9] p-5 sm:p-7 shadow-2xl"
+              className={`relative w-full overflow-hidden rounded-3xl border-2 border-[#FF8DA1]/40 bg-[#FFFDF9] p-4 sm:p-6 shadow-2xl ${
+                selectedBlessing.videoUrl
+                  ? "max-w-3xl lg:max-w-5xl"
+                  : "max-w-xl lg:max-w-2xl"
+              }`}
             >
               <button
                 type="button"
@@ -561,7 +565,7 @@ export const BirthdayCake: React.FC = () => {
                     controls
                     autoPlay
                     playsInline
-                    className="max-h-[420px] w-full bg-black object-contain"
+                    className="max-h-[75vh] min-h-[300px] sm:min-h-[420px] w-full bg-black object-contain"
                   />
                 ) : (
                   <img
