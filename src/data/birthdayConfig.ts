@@ -7,11 +7,12 @@
 
 import musicTrack from "../assets/music.mp3";
 
-// 親友祝福 20~23 素材匯入
+// 親友祝福 20~24 素材匯入
 import b20_1 from "../assets/20-1.jpg";
 import b21_1 from "../assets/21-1小青蛙合照.jpeg";
 import v22_1 from "../assets/22-1周周和乐乐.mp4";
 import v23_1 from "../assets/23-1爱你的Rachael 和 Ally.mov";
+import b24_1 from "../assets/14-1.jpg";
 
 // 英國讀書日常 30-1~30-6（吹蠟燭時從蛋糕中心向四周散開特效）
 import uk30_1 from "../assets/30-1英國自拍.JPG";
@@ -509,6 +510,15 @@ export const birthdayConfig: BirthdayConfig = {
       videoUrl: v23_1,
       message: "點擊卡片，直接看 Rachael 和 Ally 為妳錄製的生日祝福影片！🎥💕",
       tagColor: "sky",
+    },
+    {
+      id: "b24",
+      senderName: "英國好友 🫶🏻",
+      relationTag: "暖心生日祝福 🇬🇧",
+      photoUrl: b24_1,
+      message:
+        "To :77\n恭喜妳又老一歲啦！雖然認識時間不長但是很開心可以認識你們這對情侶檔，在英國萬事小心，事事順利🫶🏻\n㊗️妳生日大快樂🎂要天天開心🥳跟竣博幸福快樂🎊",
+      tagColor: "pink",
     },
   ],
 

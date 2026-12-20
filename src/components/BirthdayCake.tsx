@@ -587,7 +587,7 @@ export const BirthdayCake: React.FC = () => {
                 <h3 className="mt-2 font-display text-2xl font-bold text-[#4A3B47]">
                   {selectedBlessing.senderName}
                 </h3>
-                <p className="mt-2 font-hand text-xl leading-relaxed text-[#4A3B47]/90">
+                <p className="mt-2 whitespace-pre-line font-hand text-xl leading-relaxed text-[#4A3B47]/90">
                   「{selectedBlessing.message}」
                 </p>
               </div>
