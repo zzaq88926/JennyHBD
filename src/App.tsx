@@ -14,6 +14,7 @@ import { SnowfallOverlay } from "./components/SnowfallOverlay";
 
 export function App() {
   const [unlocked, setUnlocked] = useState(false);
+  const [isWatchingVideo, setIsWatchingVideo] = useState(false);
 
   const handleUnlock = () => {
     setUnlocked(true);
@@ -33,7 +34,7 @@ export function App() {
       <SnowfallOverlay />
 
       {/* Floating Vinyl Music Controller */}
-      <MusicPlayer unlocked={unlocked} />
+      <MusicPlayer unlocked={unlocked} ducked={isWatchingVideo} />
 
       <AnimatePresence mode="wait">
         {!unlocked ? (
@@ -126,7 +127,7 @@ export function App() {
             <PolaroidWall />
 
             {/* Act 3: Interactive Birthday Cake & Make-a-Wish */}
-            <BirthdayCake />
+            <BirthdayCake onWatchingVideoChange={setIsWatchingVideo} />
 
             {/* Act 4: Cute Envelope & Handwritten Birthday Letter */}
             <LoveLetterEnvelope onReplay={handleReplay} />

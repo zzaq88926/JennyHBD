@@ -22,13 +22,24 @@ const BURST_OFFSETS = [
   { x: 235, y: 150, rotate: -9 },
 ];
 
-export const BirthdayCake: React.FC = () => {
+interface BirthdayCakeProps {
+  onWatchingVideoChange?: (watching: boolean) => void;
+}
+
+export const BirthdayCake: React.FC<BirthdayCakeProps> = ({ onWatchingVideoChange }) => {
   const [candlesLit, setCandlesLit] = useState(true);
   const [micActive, setMicActive] = useState(false);
   const [micStatus, setMicStatus] = useState<string>("");
   const [revealedCount, setRevealedCount] = useState(0);
   const [showBurst, setShowBurst] = useState(false);
   const [selectedBlessing, setSelectedBlessing] = useState<FriendBlessing | null>(null);
+
+  useEffect(() => {
+    onWatchingVideoChange?.(Boolean(selectedBlessing?.videoUrl));
+    return () => {
+      onWatchingVideoChange?.(false);
+    };
+  }, [selectedBlessing, onWatchingVideoChange]);
 
   const audioContextRef = useRef<AudioContext | null>(null);
   const streamRef = useRef<MediaStream | null>(null);

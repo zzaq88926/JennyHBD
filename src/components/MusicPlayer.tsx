@@ -3,18 +3,22 @@ import { motion } from "framer-motion";
 import { Disc3, Volume2, VolumeX } from "lucide-react";
 import { birthdayConfig } from "../data/birthdayConfig";
 
+const NORMAL_VOLUME = 0.45;
+const DUCKED_VOLUME = 0.08;
+
 interface MusicPlayerProps {
   unlocked: boolean;
+  ducked?: boolean;
 }
 
-export const MusicPlayer: React.FC<MusicPlayerProps> = ({ unlocked }) => {
+export const MusicPlayer: React.FC<MusicPlayerProps> = ({ unlocked, ducked = false }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const audio = new Audio(birthdayConfig.musicUrl);
     audio.loop = true;
-    audio.volume = 0.45;
+    audio.volume = NORMAL_VOLUME;
     audioRef.current = audio;
 
     return () => {
@@ -22,6 +26,34 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ unlocked }) => {
       audio.src = "";
     };
   }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const targetVolume = ducked ? DUCKED_VOLUME : NORMAL_VOLUME;
+    const startVolume = audio.volume;
+    if (Math.abs(startVolume - targetVolume) < 0.01) {
+      audio.volume = targetVolume;
+      return;
+    }
+
+    const durationMs = 300;
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      const nextVolume = startVolume + (targetVolume - startVolume) * progress;
+      audio.volume = Math.max(0, Math.min(1, nextVolume));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [ducked]);
 
   useEffect(() => {
     if (unlocked && audioRef.current) {
