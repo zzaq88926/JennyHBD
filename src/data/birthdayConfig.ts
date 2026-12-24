@@ -7,12 +7,16 @@
 
 import musicTrack from "../assets/music.mp3";
 
-// 親友祝福 20~24 素材匯入
+// 親友祝福 20~28 素材匯入
 import b20_1 from "../assets/20-1.jpg";
 import b21_1 from "../assets/21-1小青蛙合照.jpeg";
 import v22_1 from "../assets/22-1周周和乐乐.mp4";
 import v23_1 from "../assets/23-1爱你的Rachael 和 Ally.mov";
 import b24_1 from "../assets/14-1.jpg";
+import v25_ashley from "../assets/Ashley.MOV";
+import v26_harvie from "../assets/Harvie.mov";
+import v27_vamshi_ramita from "../assets/Vamshi and Ramita❤️.MOV";
+import v28_wyn_kit from "../assets/Wyn-Kit.mp4";
 
 // 英國讀書日常 30-1~30-6（吹蠟燭時從蛋糕中心向四周散開特效）
 import uk30_1 from "../assets/30-1英國自拍.JPG";
@@ -519,6 +523,38 @@ export const birthdayConfig: BirthdayConfig = {
       message:
         "To :77\n恭喜妳又老一歲啦！雖然認識時間不長但是很開心可以認識你們這對情侶檔，在英國萬事小心，事事順利🫶🏻\n㊗️妳生日大快樂🎂要天天開心🥳跟竣博幸福快樂🎊",
       tagColor: "pink",
+    },
+    {
+      id: "b25",
+      senderName: "Ashley",
+      relationTag: "專屬祝福影片 🎬",
+      videoUrl: v25_ashley,
+      message: "點擊卡片，馬上播放 Ashley 給妳的生日驚喜影片！🎥✨",
+      tagColor: "gold",
+    },
+    {
+      id: "b26",
+      senderName: "Harvie",
+      relationTag: "專屬祝福影片 🎬",
+      videoUrl: v26_harvie,
+      message: "點擊卡片，馬上播放 Harvie 給妳的生日驚喜影片！🎥✨",
+      tagColor: "lime",
+    },
+    {
+      id: "b27",
+      senderName: "Vamshi ＆ Ramita ❤️",
+      relationTag: "專屬祝福影片 🎬",
+      videoUrl: v27_vamshi_ramita,
+      message: "點擊卡片，馬上播放 Vamshi 和 Ramita 給妳的生日驚喜影片！🎥💕",
+      tagColor: "pink",
+    },
+    {
+      id: "b28",
+      senderName: "Wyn-Kit",
+      relationTag: "專屬祝福影片 🎬",
+      videoUrl: v28_wyn_kit,
+      message: "點擊卡片，馬上播放 Wyn-Kit 給妳的生日驚喜影片！🎥✨",
+      tagColor: "sky",
     },
   ],
 

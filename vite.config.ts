@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   base: './',
-  assetsInclude: ['**/*.mov', '**/*.JPG', '**/*.JPEG'],
+  assetsInclude: ['**/*.mov', '**/*.MOV', '**/*.JPG', '**/*.JPEG'],
   build: {
     rollupOptions: {
       output: {

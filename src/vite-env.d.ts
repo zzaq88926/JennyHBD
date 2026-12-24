@@ -52,3 +52,8 @@ declare module "*.mov" {
   const content: string;
   export default content;
 }
+
+declare module "*.MOV" {
+  const content: string;
+  export default content;
+}
